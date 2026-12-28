@@ -255,7 +255,11 @@
   renderDay(1);
 
   $("currency-title").textContent = "💱 " + trip.currency.name + "（" + trip.currency.code + "）↔ 台幣換算";
-  const rateKey = "trip-guide-rate-" + trip.title;\n  let currentRate = Number(localStorage.getItem(rateKey) || trip.currency.rateToTwd);\n  if (!Number.isFinite(currentRate) || currentRate <= 0) currentRate = trip.currency.rateToTwd;\n  $("rate-caption").textContent = "本團參考匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）";\n  $("custom-rate").value = currentRate;
+  const rateKey = "trip-guide-rate-" + trip.title;
+  let currentRate = Number(localStorage.getItem(rateKey) || trip.currency.rateToTwd);
+  if (!Number.isFinite(currentRate) || currentRate <= 0) currentRate = trip.currency.rateToTwd;
+  $("rate-caption").textContent = "本團參考匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）";
+  $("custom-rate").value = currentRate;
   $("foreign-label").textContent = "輸入" + trip.currency.name + "金額（" + trip.currency.code + "）";
   const foreignInput = $("input-foreign"), twdInput = $("input-twd");
   function foreignToTwd() {
@@ -268,6 +272,16 @@
   }
   foreignInput.addEventListener("input", foreignToTwd);
   twdInput.addEventListener("input", twdToForeign);
+  $("custom-rate").addEventListener("input", () => {
+    const nextRate = Number($("custom-rate").value);
+    if (Number.isFinite(nextRate) && nextRate > 0) {
+      currentRate = nextRate;
+      localStorage.setItem(rateKey, String(currentRate));
+      $("rate-caption").textContent = "本團參考匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）";
+      if (foreignInput.value !== "") foreignToTwd();
+      else if (twdInput.value !== "") twdToForeign();
+    }
+  });
   trip.currency.quickAmounts.forEach(amount => {
     const button = document.createElement("button");
     button.className = "quick-btn";
