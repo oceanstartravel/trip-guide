@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#082f49">
+  <meta name="description" content="春暉旅行社手機版領隊行程指引。請依當團領隊公告為準。">
+  <title>春暉旅行社｜蘇梅島五日行程指引</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="hero-header">
+      <div class="agency-badge" id="agency-name">春暉旅行社</div>
+      <h1 class="tour-title" id="tour-title">2027 春節蘇梅島輕奢五日</h1>
+      <p class="hotel-sub" id="tour-subtitle">當團旅遊資訊與每日行程</p>
+      <section class="countdown-box" aria-label="集合倒數">
+        <div class="countdown-label" id="countdown-label">距離集合</div>
+        <div class="countdown-grid">
+          <div class="time-unit"><span class="time-num" id="cd-days">--</span><span class="time-txt">天</span></div>
+          <div class="time-unit"><span class="time-num" id="cd-hours">--</span><span class="time-txt">時</span></div>
+          <div class="time-unit"><span class="time-num" id="cd-mins">--</span><span class="time-txt">分</span></div>
+          <div class="time-unit"><span class="time-num" id="cd-secs">--</span><span class="time-txt">秒</span></div>
+        </div>
+      </section>
+    </header>
+
+    <nav class="nav-bar" aria-label="主選單">
+      <button class="nav-btn active" data-tab="info">🚩 集合航班</button>
+      <button class="nav-btn" data-tab="checklist">🧳 行李清單</button>
+      <button class="nav-btn" data-tab="itinerary">📅 每日行程</button>
+      <button class="nav-btn" data-tab="currency">💱 貨幣換算</button>
+      <button class="nav-btn" data-tab="emergency">🆘 緊急求助</button>
+      <button class="nav-btn" data-tab="quiz">🎯 行前測驗</button>
+    </nav>
+
+    <main>
+      <section id="tab-info" class="section active">
+        <article class="card">
+          <h2 class="card-title">🚩 機場集合資訊</h2>
+          <div id="meeting-info"></div>
+          <a class="btn-large btn-green" id="leader-call" href="#">📞 一鍵撥打領隊電話</a>
+          <button class="btn-large btn-outline" id="copy-leader">📋 複製領隊手機號碼</button>
+          <a class="btn-large btn-gold" id="meeting-map" href="#" target="_blank" rel="noopener">📍 開啟集合地點地圖</a>
+        </article>
+        <article class="card">
+          <h2 class="card-title">✈️ 航班資訊</h2>
+          <div id="flight-info"></div>
+        </article>
+      </section>
+
+      <section id="tab-checklist" class="section">
+        <article class="card">
+          <h2 class="card-title">🧳 出發行李清單</h2>
+          <p class="muted">勾選內容只會保存在目前這支手機的瀏覽器。</p>
+          <div class="progress-track"><div id="progress-fill"></div></div>
+          <p id="progress-text" class="progress-text"></p>
+          <div id="checklist-container"></div>
+          <button class="btn-large btn-outline" id="reset-checklist">清空勾選紀錄</button>
+        </article>
+      </section>
+
+      <section id="tab-itinerary" class="section">
+        <article class="card">
+          <h2 class="card-title">📅 每日行程</h2>
+          <div class="day-tabs" id="day-tabs"></div>
+          <div id="day-detail-card"></div>
+        </article>
+      </section>
+
+      <section id="tab-currency" class="section">
+        <article class="card">
+          <h2 class="card-title" id="currency-title">💱 貨幣換算</h2>
+          <p class="muted" id="rate-caption"></p>
+          <label for="input-foreign" id="foreign-label">輸入外幣金額</label>
+          <input class="big-input" id="input-foreign" type="number" inputmode="decimal" placeholder="例如：500">
+          <label for="input-twd">約合新台幣（TWD）</label>
+          <input class="big-input" id="input-twd" type="number" inputmode="decimal" placeholder="換算結果">
+          <div class="quick-amounts" id="quick-amounts"></div>
+          <p class="muted">匯率為本團參考設定，實際換算請以當地銀行或換匯店公告為準。</p>
+        </article>
+      </section>
+
+      <section id="tab-emergency" class="section">
+        <article class="card">
+          <h2 class="card-title">🆘 緊急求助</h2>
+          <div id="emergency-info"></div>
+          <p class="muted">如遇緊急狀況，請先聯絡領隊；實際當地緊急電話與資訊請以出團前確認版本為準。</p>
+        </article>
+        <article class="card">
+          <h2 class="card-title">🗣️ 旅遊常用句</h2>
+          <div id="phrases-container"></div>
+        </article>
+      </section>
+
+      <section id="tab-quiz" class="section">
+        <article class="card">
+          <h2 class="card-title">🎯 行前隨堂考</h2>
+          <p class="muted">看看自己是否已經準備好出發！</p>
+          <div id="quiz-container"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data/trip-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
