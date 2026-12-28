@@ -108,3 +108,32 @@ label { display: block; font-weight: 800; margin-top: 12px; }
 #toast { display: none; position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 100; max-width: calc(100vw - 30px); padding: 12px 18px; border-radius: 12px; background: #fff; color: #102a3a; box-shadow: 0 5px 20px rgba(0,0,0,.3); font-weight: 800; }
 @media (min-width: 600px) { .app-container { margin: 22px auto; border-radius: 22px; overflow: hidden; } }
 @media (max-width: 360px) { body { font-size: 18px; } .tour-title { font-size: 24px; } .nav-btn { font-size: 16px; padding-inline: 12px; } }
+
+/* 原始旅遊行程資訊區塊 */
+.alert-banner {
+  background: rgba(220,38,38,.20);
+  border: 2px solid #f87171;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  color: #fee2e2;
+  font-weight: 800;
+}
+.promises-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.promise-chip {
+  display: block;
+  padding: 9px 8px;
+  text-align: center;
+  border: 1px solid rgba(245,158,11,.55);
+  border-radius: 10px;
+  background: rgba(245,158,11,.12);
+  color: var(--accent-gold-light);
+  font-weight: 800;
+  font-size: 16px;
+}
+.meal-box { white-space: pre-line; }
