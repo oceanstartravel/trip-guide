@@ -85,6 +85,7 @@
   addInfoRow($("meeting-info"), "🧑‍✈️ 專屬帶團領隊", trip.meeting.leaderName + " 領隊｜" + trip.meeting.leaderPhone);
   $("leader-call").href = "tel:" + trip.meeting.leaderPhoneIntl;
   $("copy-leader").addEventListener("click", () => copyText(trip.meeting.leaderPhone.replaceAll("-", ""), "已複製領隊手機號碼"));
+  if (trip.reviewUrl && $("review-link")) $("review-link").href = trip.reviewUrl;
   $("meeting-map").href = trip.meeting.mapUrl;
   trip.flights.forEach(flight => {
     const row = document.createElement("div");
