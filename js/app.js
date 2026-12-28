@@ -99,6 +99,42 @@
     $("flight-info").appendChild(row);
   });
 
+
+  // 航班、行李額度、團體承諾及報名須知（依原始 HTML 搬移）
+  const extraRoot = $("flight-extra");
+  const baggageCard = document.createElement("article");
+  baggageCard.className = "card";
+  const baggageTitle = document.createElement("h2");
+  baggageTitle.className = "card-title";
+  baggageTitle.textContent = "🧳 行李託運與手提規定";
+  const baggageValue = document.createElement("div");
+  baggageValue.className = "info-val";
+  baggageValue.textContent = trip.flightBaggage || "";
+  baggageCard.append(baggageTitle, baggageValue);
+  const promisesHeading = document.createElement("h3");
+  promisesHeading.className = "info-label";
+  promisesHeading.textContent = "✨ 六大承諾";
+  baggageCard.appendChild(promisesHeading);
+  const promisesGrid = document.createElement("div");
+  promisesGrid.className = "promises-grid";
+  (trip.promises || []).forEach(text => {
+    const chip = document.createElement("span");
+    chip.className = "promise-chip";
+    chip.textContent = text;
+    promisesGrid.appendChild(chip);
+  });
+  baggageCard.appendChild(promisesGrid);
+  extraRoot.appendChild(baggageCard);
+
+  const notesCard = document.createElement("article");
+  notesCard.className = "card";
+  const notesTitle = document.createElement("h2");
+  notesTitle.className = "card-title";
+  notesTitle.textContent = "📌 團費、簽證與報名須知";
+  notesCard.appendChild(notesTitle);
+  (trip.travelNotes || []).forEach(note => addInfoRow(notesCard, note.label, note.value));
+  extraRoot.appendChild(notesCard);
+
   const checklistKey = "trip-guide-checklist-" + trip.title;
   let checked = {};
   try { checked = JSON.parse(localStorage.getItem(checklistKey) || "{}"); } catch { checked = {}; }
@@ -149,6 +185,18 @@
     showToast("已清空這支手機的勾選紀錄");
   });
   renderChecklist();
+
+  // 原始行前說明中的隨身／託運分類提醒
+  (trip.baggageRules || []).forEach(group => {
+    const ruleCard = document.createElement("article");
+    ruleCard.className = "card";
+    const heading = document.createElement("h2");
+    heading.className = "card-title";
+    heading.textContent = group.title;
+    ruleCard.appendChild(heading);
+    group.items.forEach(rule => addInfoRow(ruleCard, rule.label, rule.value));
+    $("baggage-rules").appendChild(ruleCard);
+  });
 
   function renderDay(dayNumber) {
     document.querySelectorAll(".day-btn").forEach(button => button.classList.toggle("active", Number(button.dataset.day) === dayNumber));
@@ -206,16 +254,16 @@
   renderDay(1);
 
   $("currency-title").textContent = "💱 " + trip.currency.name + "（" + trip.currency.code + "）↔ 台幣換算";
-  $("rate-caption").textContent = "本團參考匯率：1 " + trip.currency.code + " = " + trip.currency.rateToTwd + " TWD（" + trip.currency.rateDate + "）";
+  const rateKey = "trip-guide-rate-" + trip.title;\n  let currentRate = Number(localStorage.getItem(rateKey) || trip.currency.rateToTwd);\n  if (!Number.isFinite(currentRate) || currentRate <= 0) currentRate = trip.currency.rateToTwd;\n  $("rate-caption").textContent = "本團參考匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）";\n  $("custom-rate").value = currentRate;
   $("foreign-label").textContent = "輸入" + trip.currency.name + "金額（" + trip.currency.code + "）";
   const foreignInput = $("input-foreign"), twdInput = $("input-twd");
   function foreignToTwd() {
     const amount = Number(foreignInput.value);
-    twdInput.value = foreignInput.value === "" || !Number.isFinite(amount) ? "" : Math.round(amount * trip.currency.rateToTwd);
+    twdInput.value = foreignInput.value === "" || !Number.isFinite(amount) ? "" : Math.round(amount * currentRate);
   }
   function twdToForeign() {
     const amount = Number(twdInput.value);
-    foreignInput.value = twdInput.value === "" || !Number.isFinite(amount) || trip.currency.rateToTwd <= 0 ? "" : Math.round(amount / trip.currency.rateToTwd);
+    foreignInput.value = twdInput.value === "" || !Number.isFinite(amount) || trip.currency.rateToTwd <= 0 ? "" : Math.round(amount / currentRate);
   }
   foreignInput.addEventListener("input", foreignToTwd);
   twdInput.addEventListener("input", twdToForeign);
@@ -282,7 +330,7 @@
       item.className = "quiz-item";
       const title = document.createElement("div");
       title.className = "quiz-question";
-      title.textContent = (qIndex + 1) + ". " + question.q;
+      title.textContent = question.q;
       item.appendChild(title);
       question.options.forEach((option, oIndex) => {
         const button = document.createElement("button");
