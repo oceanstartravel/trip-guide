@@ -264,3 +264,5 @@ window.TRIP_DATA.emergency = [
 ];
 window.TRIP_DATA.currency.rateToTwd = 0.95;
 window.TRIP_DATA.currency.rateDate = "原始 HTML 設定值：0.95；請依出團前確認匯率調整";
+
+window.TRIP_DATA.reviewUrl = "https://g.page/r/Ce_gpNJ_AaFXEBM/review";
