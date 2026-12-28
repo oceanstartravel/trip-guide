@@ -134,7 +134,7 @@ window.TRIP_DATA = {
 };
 
 // 完整搬移闆娘原始 HTML 中的清單、每日行程、常用句與測驗資料。
-window.TRIP_DATA.title = "《吉羊賀歲年初一·春節限定包機》極境·魅力·寵愛蘇梅島5日";
+window.TRIP_DATA.title = "《2027春節限定包機．極境蘇梅島輕奢 5 日》";
 window.TRIP_DATA.subtitle = "Nora Buri Resort & Spa (Deluxe Hillside 64㎡ 約20坪)";
 window.TRIP_DATA.checklist = [
   {title:"🌊 下水裝備（出海跳島必備）",items:[
