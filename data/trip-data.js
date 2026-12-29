@@ -226,11 +226,11 @@ window.TRIP_DATA.itinerary = {
 };
 window.TRIP_DATA.currency.quickAmounts = [50,100,500,2800];
 window.TRIP_DATA.phrases = [
-  {zh:"不好意思，請問洗手間在哪裡？",en:"Excuse me, where is the restroom?",speech:"Excuse me, where is the restroom?"},
-  {zh:"這個多少錢？可以算便宜一點嗎？",en:"How much is this? Any discount?",speech:"How much is this? Any discount?"},
-  {zh:"不要辣（不加辣椒）",en:"No spicy, please.",speech:"No spicy, please."},
-  {zh:"謝謝，這趟旅程非常棒！",en:"Thank you, this trip is wonderful!",speech:"Thank you, this trip is wonderful!"}
-];
+    { zh: "不好意思，請問洗手間在哪裡？", en: "Excuse me, where is the restroom?", th: "ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ" },
+    { zh: "這個多少錢？可以算便宜一點嗎？", en: "How much is this? Can you give me a discount?", th: "อันนี้ราคาเท่าไหร่ครับ ลดหน่อยได้ไหมครับ" },
+    { zh: "不要辣（不加辣椒）。", en: "No chili, please.", th: "ไม่ใส่พริกครับ" },
+    { zh: "謝謝，這趟旅程非常棒！", en: "Thank you. This trip has been wonderful!", th: "ขอบคุณครับ ทริปนี้สนุกมากครับ" }
+  ];
 window.TRIP_DATA.quiz = [
   {q:"1. 泰國入境對「電子煙 / 加熱煙」的規定為何？",options:["A. 隨身攜帶 1 支即可","B. 放託運行李就沒事","C. 嚴禁攜帶，查獲重罰"],answer:2,explain:"泰國嚴禁攜帶電子煙與加熱煙入境，隨身或託運皆不可。"},
   {q:"2. 行動電源應該放在哪裡？",options:["A. 放進大行李箱託運","B. 隨身手提上飛機","C. 交給船家保管"],answer:1,explain:"行動電源與備用鋰電池必須隨身手提，嚴禁託運。"},
