@@ -119,7 +119,7 @@ window.TRIP_DATA = {
     }
   },
   phrases: [
-    { zh: "不好意思，請問洗手間在哪裡？", en: "Excuse me, where is the restroom?" },
+    { zh: "不好意思，請問洗手間在哪裡？", en: "Excuse me, where is the restroom?", th: "ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ", audioEn: "../../audio/phrases/Excuse%20me%2C%20where%20is%20the%20restroom_.mp3", audioTh: "../../audio/phrases/%E0%B8%82%E0%B8%AD%E0%B9%82%E0%B8%97%E0%B8%A9%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%AB%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A.mp3" },
     { zh: "這個多少錢？可以算便宜一點嗎？", en: "How much is this? Any discount?" },
     { zh: "不要辣（不加辣椒）。", en: "No spicy, please." },
     { zh: "謝謝，這趟旅程非常棒！", en: "Thank you, this trip is wonderful!" }
