@@ -226,17 +226,10 @@ window.TRIP_DATA.itinerary = {
 };
 window.TRIP_DATA.currency.quickAmounts = [50,100,500,2800];
 window.TRIP_DATA.phrases = [
-    { zh: "不好意思，請問洗手間在哪裡？", en: "Excuse me, where is the restroom?", th: "ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ" },
-    { zh: "這個多少錢？可以算便宜一點嗎？", en: "How much is this? Can you give me a discount?", th: "อันนี้ราคาเท่าไหร่ครับ ลดหน่อยได้ไหมครับ" },
-    { zh: "不要辣（不加辣椒）。", en: "No chili, please.", th: "ไม่ใส่พริกครับ" },
-    { zh: "謝謝，這趟旅程非常棒！", en: "Thank you. This trip has been wonderful!", th: "ขอบคุณครับ ทริปนี้สนุกมากครับ" }
-  ];
-window.TRIP_DATA.quiz = [
-  {q:"1. 泰國入境對「電子煙 / 加熱煙」的規定為何？",options:["A. 隨身攜帶 1 支即可","B. 放託運行李就沒事","C. 嚴禁攜帶，查獲重罰"],answer:2,explain:"泰國嚴禁攜帶電子煙與加熱煙入境，隨身或託運皆不可。"},
-  {q:"2. 行動電源應該放在哪裡？",options:["A. 放進大行李箱託運","B. 隨身手提上飛機","C. 交給船家保管"],answer:1,explain:"行動電源與備用鋰電池必須隨身手提，嚴禁託運。"},
-  {q:"3. 參觀富貴金色大佛時，穿著要注意什麼？",options:["A. 泳衣加海灘褲","B. 過膝長褲／長裙與有袖上衣","C. 露背背心與短褲"],answer:1,explain:"參訪寺廟請著端莊服裝，避免過短或無袖衣物。"},
-  {q:"4. 搭快艇出海跳島前，暈船藥建議何時服用？",options:["A. 上船前約 30 分鐘","B. 回到飯店再吃","C. 跳島結束後吃"],answer:0,explain:"暈船藥建議於登船／出發前約 30 分鐘服用效果較佳。"},
-  {q:"5. 2027/02/06 去程集合時間與地點是？",options:["A. 06:00 松山機場","B. 09:15 桃園第一航廈泰獅航空 1 號櫃檯旁","C. 14:00 桃園第二航廈"],answer:1,explain:"集合時間為 2027/02/06 早上 09:15，於桃園第一航廈泰獅航空 1 號櫃檯旁認春暉旅行社旗幟。"}
+  {zh:"不好意思，請問洗手間在哪裡？",en:"Excuse me, where is the restroom?",th:"ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ"},
+  {zh:"這個多少錢？可以算便宜一點嗎？",en:"How much is this? Can you give me a discount?",th:"อันนี้ราคาเท่าไหร่ครับ ลดหน่อยได้ไหมครับ"},
+  {zh:"不要辣（不加辣椒）。",en:"No chili, please.",th:"ไม่ใส่พริกครับ"},
+  {zh:"謝謝，這趟旅程非常棒！",en:"Thank you. This trip has been wonderful!",th:"ขอบคุณครับ ทริปนี้สนุกมากครับ"}
 ];
 window.TRIP_DATA.flightBaggage = "託運行李：每人限重 20 公斤；手提行李：每人限重 7 公斤（含隨身包）";
 window.TRIP_DATA.promises = ["獨家代理","免轉機","全程無購物","保證住宿","嚴選美食","保證成行"];
