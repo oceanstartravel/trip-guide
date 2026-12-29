@@ -354,7 +354,15 @@
       button.className = "btn-speak";
       button.textContent = "🔊 播放" + item.name;
       button.setAttribute("aria-label", "播放" + item.name + "：" + item.text);
-      button.addEventListener("click", () => speakPhrase(item.text, item.lang, item.name));
+      button.addEventListener("click", () => {
+        const audioPath = item.lang === "en-US" ? phrase.audioEn : item.lang === "th-TH" ? phrase.audioTh : null;
+        if (audioPath) {
+          const player = new Audio(audioPath);
+          player.play().catch(() => showToast("音檔播放失敗，請檢查網路連線或重新整理頁面"));
+        } else {
+          speakPhrase(item.text, item.lang, item.name);
+        }
+      });
       card.appendChild(button);
     });
     $("phrases-container").appendChild(card);
