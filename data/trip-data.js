@@ -226,10 +226,10 @@ window.TRIP_DATA.itinerary = {
 };
 window.TRIP_DATA.currency.quickAmounts = [50,100,500,2800];
 window.TRIP_DATA.phrases = [
-  {zh:"不好意思，請問洗手間在哪裡？",en:"Excuse me, where is the restroom?",th:"ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ"},
-  {zh:"這個多少錢？可以算便宜一點嗎？",en:"How much is this? Can you give me a discount?",th:"อันนี้ราคาเท่าไหร่ครับ ลดหน่อยได้ไหมครับ"},
-  {zh:"不要辣（不加辣椒）。",en:"No chili, please.",th:"ไม่ใส่พริกครับ"},
-  {zh:"謝謝，這趟旅程非常棒！",en:"Thank you. This trip has been wonderful!",th:"ขอบคุณครับ ทริปนี้สนุกมากครับ"}
+  {zh:"不好意思，請問洗手間在哪裡？",en:"Excuse me, where is the restroom?",th:"ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ",audioEn:"../../audio/phrases/Excuse%20me%2C%20where%20is%20the%20restroom_.mp3",audioTh:"../../audio/phrases/%E0%B8%82%E0%B8%AD%E0%B9%82%E0%B8%97%E0%B8%A9%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AB%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%AB%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A.mp3"},
+  {zh:"這個多少錢？可以便宜一點嗎？",en:"How much is this? Can you give me a discount?",th:"อันนี้ราคาเท่าไหร่ครับ ลดหน่อยได้ไหมครับ",audioEn:"../../audio/phrases/How%20much%20is%20this_%20Can%20you%20give%20me%20a%20discount_.mp3",audioTh:"../../audio/phrases/%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%84%E0%B8%AB%E0%B8%A3%E0%B9%88%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%A5%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B9%88%E0%B8%AD%E0%B8%A2%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%84%E0%B8%AB%E0%B8%A1%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A.mp3"},
+  {zh:"不要辣（不加辣椒）。",en:"No chili, please.",th:"ไม่ใส่พริกครับ",audioEn:"../../audio/phrases/No%20chili%2C%20please.mp3",audioTh:"../../audio/phrases/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%83%E0%B8%AA%E0%B9%88%E0%B8%9E%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A.mp3"},
+  {zh:"謝謝，這趟旅程非常棒！",en:"Thank you. This trip has been wonderful!",th:"ขอบคุณครับ ทริปนี้สนุกมากครับ",audioEn:"../../audio/phrases/Thank%20you.%20This%20trip%20has%20been%20wonderful!.mp3",audioTh:"../../audio/phrases/%E0%B8%82%E0%B8%AD%E0%B8%9A%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%97%E0%B8%A3%E0%B8%B4%E0%B8%9B%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AA%E0%B8%99%E0%B8%B8%E0%B8%81%E0%B8%A1%E0%B8%B2%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A.mp3"}
 ];
 window.TRIP_DATA.flightBaggage = "託運行李：每人限重 20 公斤；手提行李：每人限重 7 公斤（含隨身包）";
 window.TRIP_DATA.promises = ["獨家代理","免轉機","全程無購物","保證住宿","嚴選美食","保證成行"];
