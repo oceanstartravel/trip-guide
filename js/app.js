@@ -313,14 +313,22 @@
 
   function speakPhrase(text, language, languageName) {
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      showToast("此裝置或瀏覽器不支援語音朗讀");
+      showToast("此裝置或瀏覽器不支援語音朗讀，請參考文字內容");
+      return;
+    }
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find(item => item.lang.toLowerCase() === language.toLowerCase())
+      || voices.find(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase() + "-"));
+    if (!voice) {
+      showToast("此裝置未提供" + languageName + "語音，請參考" + languageName + "文字");
       return;
     }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = language;
+    utterance.voice = voice;
     utterance.rate = language === "th-TH" ? 0.82 : 0.9;
-    utterance.onerror = () => showToast("語音播放失敗，請確認裝置語音支援");
+    utterance.onerror = () => showToast(languageName + "語音播放失敗，請參考文字內容");
     window.speechSynthesis.speak(utterance);
     showToast("正在播放" + languageName + "語音…");
   }
@@ -328,14 +336,17 @@
   trip.phrases.forEach(phrase => {
     const card = document.createElement("div");
     card.className = "phrase-card";
-    const rows = [
-      {label:"中文",text:phrase.zh,lang:"zh-TW",name:"中文"},
+    const zh = document.createElement("div");
+    zh.className = "phrase-zh";
+    zh.textContent = "中文｜" + phrase.zh;
+    card.appendChild(zh);
+
+    [
       {label:"English",text:phrase.en,lang:"en-US",name:"英文"},
-      {label:"ภาษาไทย",text:phrase.th,name:"泰文",lang:"th-TH"}
-    ];
-    rows.forEach(item => {
+      {label:"ภาษาไทย",text:phrase.th,lang:"th-TH",name:"泰文"}
+    ].forEach(item => {
       const line = document.createElement("div");
-      line.className = item.label === "中文" ? "phrase-zh" : "phrase-en";
+      line.className = "phrase-en";
       line.textContent = item.label + "｜" + item.text;
       card.appendChild(line);
       const button = document.createElement("button");
