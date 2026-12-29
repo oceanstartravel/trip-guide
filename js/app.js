@@ -311,28 +311,41 @@
     $("emergency-info").appendChild(row);
   });
 
+  function speakPhrase(text, language, languageName) {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      showToast("此裝置或瀏覽器不支援語音朗讀");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = language;
+    utterance.rate = language === "th-TH" ? 0.82 : 0.9;
+    utterance.onerror = () => showToast("語音播放失敗，請確認裝置語音支援");
+    window.speechSynthesis.speak(utterance);
+    showToast("正在播放" + languageName + "語音…");
+  }
+
   trip.phrases.forEach(phrase => {
     const card = document.createElement("div");
     card.className = "phrase-card";
-    const zh = document.createElement("div");
-    zh.className = "phrase-zh";
-    zh.textContent = phrase.zh;
-    const en = document.createElement("div");
-    en.className = "phrase-en";
-    en.textContent = phrase.en;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "btn-speak";
-    button.textContent = "🔊 唸出來";
-    button.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) return showToast("此裝置不支援語音朗讀，可出示英文句子");
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(phrase.en);
-      utterance.lang = "en-US";
-      utterance.rate = 0.92;
-      window.speechSynthesis.speak(utterance);
+    const rows = [
+      {label:"中文",text:phrase.zh,lang:"zh-TW",name:"中文"},
+      {label:"English",text:phrase.en,lang:"en-US",name:"英文"},
+      {label:"ภาษาไทย",text:phrase.th,name:"泰文",lang:"th-TH"}
+    ];
+    rows.forEach(item => {
+      const line = document.createElement("div");
+      line.className = item.label === "中文" ? "phrase-zh" : "phrase-en";
+      line.textContent = item.label + "｜" + item.text;
+      card.appendChild(line);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn-speak";
+      button.textContent = "🔊 播放" + item.name;
+      button.setAttribute("aria-label", "播放" + item.name + "：" + item.text);
+      button.addEventListener("click", () => speakPhrase(item.text, item.lang, item.name));
+      card.appendChild(button);
     });
-    card.append(zh, en, button);
     $("phrases-container").appendChild(card);
   });
 
