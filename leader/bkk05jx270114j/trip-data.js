@@ -71,11 +71,11 @@ window.TRIP_DATA = {
     4:{title:"Day 4｜01/17（日）賽福瑞野生動物園 ➔ 喬德夜市 ➔ BIG C",weather:"天氣請依出發前最新預報確認",meeting:"依領隊當日通知集合。",highlights:["賽福瑞野生動物園＋海洋公園。","長頸鹿觀景台需另付門票，依現場確認。","喬德夜市 Jodd Fairs 逛街及晚餐自理。","BIG C 量販商場採購。"],meals:"早：飯店內用｜午：賽福瑞園內自助餐｜晚：喬德夜市美食自理",hotel:"住宿：Avani Ratchada Bangkok Hotel 或同級",note:"動物園步行較多，請穿好走的鞋並注意防蚊；長頸鹿觀景台費用手冊不同頁面標示不一致，請向領隊確認。",dress:"輕便服裝、運動鞋、防蚊液；可自備購物袋。"},
     5:{title:"Day 5｜01/18（一）鄭王廟 ➔ ICONSIAM ➔ 曼谷機場 ➔ 桃園",weather:"天氣請依出發前最新預報確認",meeting:"依領隊通知集合；回程 JX746 17:40 起飛，22:30 抵達桃園。",highlights:["黎明寺（鄭王廟）Wat Arun。","暹羅天地 ICONSIAM。","前往曼谷蘇凡納布機場，搭乘星宇航空 JX746 返回桃園。"],meals:"早：飯店內用｜午：米其林推介烤雞風味餐｜晚：機上餐",hotel:"溫暖的家",note:"鄭王廟參觀服裝須遮蓋肩膀與膝蓋；請確認護照及隨身物品。",dress:"避免無袖、露肩、露肚、短褲短裙及破洞褲；建議穿著可遮肩、過膝的服裝。"}
   },
-  phrases:[
-    {zh:"不好意思，請問洗手間在哪裡？",en:"Excuse me, where is the restroom?"},
-    {zh:"這個多少錢？",en:"How much is this?"},
-    {zh:"謝謝。",en:"Thank you."},
-    {zh:"請幫我叫計程車。",en:"Could you call a taxi for me?"}
+  phrases: [
+    { zh: "不好意思，請問洗手間在哪裡？", en: "Excuse me, where is the restroom?", th: "ขอโทษครับ ห้องน้ำอยู่ที่ไหนครับ" },
+    { zh: "這個多少錢？可以算便宜一點嗎？", en: "How much is this? Can you give me a discount?", th: "อันนี้ราคาเท่าไหร่ครับ ลดหน่อยได้ไหมครับ" },
+    { zh: "不要辣（不加辣椒）。", en: "No chili, please.", th: "ไม่ใส่พริกครับ" },
+    { zh: "謝謝，這趟旅程非常棒！", en: "Thank you. This trip has been wonderful!", th: "ขอบคุณครับ ทริปนี้สนุกมากครับ" }
   ],
   quiz:[
     {q:"本團機場集合時間與地點為何？",options:["上午 10:25，桃園第二航廈星宇航空團體櫃台","下午 13:25，桃園第一航廈","上午 09:15，桃園第一航廈"],answer:0,explain:"本團集合時間為 2027/01/14 上午 10:25，桃園機場第二航廈星宇航空團體櫃台。"},
