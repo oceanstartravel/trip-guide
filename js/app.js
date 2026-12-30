@@ -128,7 +128,7 @@
   extraRoot.appendChild(baggageCard);
 
   // 團費、簽證與報名須知維持在集合航班頁面原本的位置
-  const notesRoot = $("travel-notes");
+  const notesRoot = $("flight-extra");
   (trip.travelNotes || []).forEach(note => addInfoRow(notesRoot, note.label, note.value));
 
   const checklistKey = "trip-guide-checklist-" + trip.title;
