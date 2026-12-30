@@ -137,3 +137,16 @@ label { display: block; font-weight: 800; margin-top: 12px; }
   font-size: 16px;
 }
 .meal-box { white-space: pre-line; }
+
+/* 芭達雅團頁開頭與橫向選單：依闆娘原始 HTML 視覺設定 */
+.app-container { max-width: 448px; padding-bottom: 96px; box-shadow: 0 0 30px rgba(0,0,0,.6); }
+.hero-header { padding: 20px 18px 24px; }
+.agency-badge { font-size: 15px; font-weight: 700; padding: 4px 12px; }
+.tour-title { font-size: 22px; font-weight: 800; margin: 4px 0 6px; line-height: 1.35; }
+.hotel-sub { font-size: 16px; font-weight: 600; margin: 0 0 16px; }
+.countdown-box { padding: 12px; }
+.countdown-label { font-size: 16px; font-weight: 600; }
+.time-num { font-size: 24px; font-weight: 800; }
+.time-txt { font-size: 15px; }
+.nav-bar { padding: 10px 12px; backdrop-filter: blur(8px); }
+.nav-btn { min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 17px; font-weight: 700; }
