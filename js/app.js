@@ -127,14 +127,9 @@
   baggageCard.appendChild(promisesGrid);
   extraRoot.appendChild(baggageCard);
 
-  const notesCard = document.createElement("article");
-  notesCard.className = "card";
-  const notesTitle = document.createElement("h2");
-  notesTitle.className = "card-title";
-  notesTitle.textContent = "📌 團費、簽證與報名須知";
-  notesCard.appendChild(notesTitle);
-  (trip.travelNotes || []).forEach(note => addInfoRow(notesCard, note.label, note.value));
-  extraRoot.appendChild(notesCard);
+  // 旅遊須知集中放在獨立分頁，集合航班頁保留精簡資訊
+  const notesRoot = $("travel-notes");
+  (trip.travelNotes || []).forEach(note => addInfoRow(notesRoot, note.label, note.value));
 
   const checklistKey = "trip-guide-checklist-" + trip.title;
   let checked = {};
