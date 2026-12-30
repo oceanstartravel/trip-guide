@@ -45,7 +45,7 @@
     const diff = target - Date.now();
     if (diff <= 0) {
       ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach(id => $(id).textContent = "0");
-      $("countdown-label").textContent = "集合時間已到，請依領隊現場通知";
+  
       return;
     }
     const values = [
@@ -55,7 +55,7 @@
       Math.floor((diff % 60000) / 1000)
     ];
     ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach((id, i) => $(id).textContent = String(values[i]).padStart(2, "0"));
-    $("countdown-label").textContent = "距離 " + trip.meeting.dateText + " 集合倒數";
+
   }
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
