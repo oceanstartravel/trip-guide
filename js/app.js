@@ -36,9 +36,9 @@
     }
   }
 
-  $("agency-name").textContent = trip.agency;
-  $("tour-title").textContent = trip.title;
-  $("tour-subtitle").textContent = trip.subtitle;
+  if ($("agency-name")) $("agency-name").textContent = trip.agency;
+  if ($("tour-title")) $("tour-title").textContent = trip.title;
+  if ($("tour-subtitle")) $("tour-subtitle").textContent = trip.subtitle;
 
   function updateCountdown() {
     const target = new Date(trip.meeting.datetime).getTime();
@@ -84,6 +84,7 @@
   addInfoRow($("meeting-info"), "集合地點", "桃園國際機場第二航站<br>星宇航空團體櫃台");
   addInfoRow($("meeting-info"), "領隊", trip.meeting.leaderName + "｜" + trip.meeting.leaderPhone);
   $("leader-call").href = "tel:" + trip.meeting.leaderPhoneIntl;
+  addInfoRow($("meeting-info"), "行李牌", "橘色");
   $("copy-leader").addEventListener("click", () => copyText(trip.meeting.leaderPhone.replaceAll("-", ""), "已複製領隊手機號碼"));
   if (trip.reviewUrl && $("review-link")) $("review-link").href = trip.reviewUrl;
 
