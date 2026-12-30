@@ -88,45 +88,35 @@
   $("copy-leader").addEventListener("click", () => copyText(trip.meeting.leaderPhone.replaceAll("-", ""), "已複製領隊手機號碼"));
   if (trip.reviewUrl && $("review-link")) $("review-link").href = trip.reviewUrl;
 
-  trip.flights.forEach(flight => {
+  // 航班卡片：依闆娘原始 HTML 的標題、日期與分行方式呈現
+  const flightRoot = $("flight-info");
+  const flightCard = flightRoot.closest(".card");
+  if (flightCard) flightCard.querySelector(".card-title").textContent = "✈️ 星宇航空航班";
+  trip.flights.forEach((flight, index) => {
     const row = document.createElement("div");
     row.className = "info-row";
     const heading = document.createElement("span");
     heading.className = "info-label";
-    heading.textContent = flight.label;
+    heading.textContent = index === 0 ? "去程｜01/14（四）JX745" : "回程｜01/18（一）JX746";
     const detail = document.createElement("div");
     detail.className = "info-val";
-    detail.innerHTML = flight.detail;
+    detail.innerHTML = index === 0
+      ? "桃園 TPE 13:25<br>曼谷蘇凡納布 BKK 16:30"
+      : "曼谷蘇凡納布 BKK 17:40<br>桃園 TPE 22:30";
     row.append(heading, detail);
-    $("flight-info").appendChild(row);
+    flightRoot.appendChild(row);
   });
+  const flightNote = document.createElement("p");
+  flightNote.className = "small-note";
+  flightNote.textContent = "皆為各地當地時間；泰國比台灣慢 1 小時。航班以航空公司及領隊最終通知為準。";
+  flightRoot.appendChild(flightNote);
+
+  const baggageNoteCard = document.createElement("article");
+  baggageNoteCard.className = "card";
+  baggageNoteCard.innerHTML = '<h2 class="card-title">🧳 行李託運與手提規定</h2><div class="info-row"><span class="info-label">手冊列示行李額度</span><div class="info-val">託運 23 公斤<br>手提 7 公斤、一件為原則</div></div><p class="small-note">團體票無法累計里程及事先選位，特殊需求請先告知領隊，手冊載明無法保證安排。</p>';
+  $("flight-extra").appendChild(baggageNoteCard);
 
 
-  // 航班、行李額度、團體承諾及報名須知（依原始 HTML 搬移）
-  const extraRoot = $("flight-extra");
-  const baggageCard = document.createElement("article");
-  baggageCard.className = "card";
-  const baggageTitle = document.createElement("h2");
-  baggageTitle.className = "card-title";
-  baggageTitle.textContent = "🧳 行李託運與手提規定";
-  const baggageValue = document.createElement("div");
-  baggageValue.className = "info-val";
-  baggageValue.textContent = trip.flightBaggage || "";
-  baggageCard.append(baggageTitle, baggageValue);
-  const promisesHeading = document.createElement("h3");
-  promisesHeading.className = "info-label";
-  promisesHeading.textContent = "✨ 六大承諾";
-  baggageCard.appendChild(promisesHeading);
-  const promisesGrid = document.createElement("div");
-  promisesGrid.className = "promises-grid";
-  (trip.promises || []).forEach(text => {
-    const chip = document.createElement("span");
-    chip.className = "promise-chip";
-    chip.textContent = text;
-    promisesGrid.appendChild(chip);
-  });
-  baggageCard.appendChild(promisesGrid);
-  extraRoot.appendChild(baggageCard);
 
   // 團費、簽證與報名須知維持在集合航班頁面原本的位置
   const notesRoot = $("flight-extra");
