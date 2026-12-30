@@ -256,30 +256,43 @@
 
   $("currency-title").textContent = "💱 " + trip.currency.name + "（" + trip.currency.code + "）↔ 台幣換算";
   const rateKey = "trip-guide-rate-" + trip.title;
-  let currentRate = Number(localStorage.getItem(rateKey) || trip.currency.rateToTwd);
-  if (!Number.isFinite(currentRate) || currentRate <= 0) currentRate = trip.currency.rateToTwd;
-  $("rate-caption").textContent = "本團參考匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）";
-  $("custom-rate").value = currentRate;
+  const savedRate = Number(localStorage.getItem(rateKey));
+  let currentRate = Number.isFinite(savedRate) && savedRate > 0 ? savedRate : Number(trip.currency.rateToTwd);
+  if (!Number.isFinite(currentRate) || currentRate < 0) currentRate = 0;
+  const hasRate = currentRate > 0;
+  $("rate-caption").textContent = hasRate
+    ? "目前設定匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）"
+    : "尚未設定匯率，請先輸入當日實際換匯匯率。";
+  $("custom-rate").value = hasRate ? currentRate : "";
+  $("custom-rate").placeholder = "請輸入實際匯率";
   $("foreign-label").textContent = "輸入" + trip.currency.name + "金額（" + trip.currency.code + "）";
   const foreignInput = $("input-foreign"), twdInput = $("input-twd");
   function foreignToTwd() {
     const amount = Number(foreignInput.value);
-    twdInput.value = foreignInput.value === "" || !Number.isFinite(amount) ? "" : Math.round(amount * currentRate);
+    twdInput.value = foreignInput.value === "" || !Number.isFinite(amount) || currentRate <= 0 ? "" : Math.round(amount * currentRate * 100) / 100;
+    if (currentRate <= 0) $("rate-caption").textContent = "請先設定大於 0 的有效匯率。";
   }
   function twdToForeign() {
     const amount = Number(twdInput.value);
-    foreignInput.value = twdInput.value === "" || !Number.isFinite(amount) || trip.currency.rateToTwd <= 0 ? "" : Math.round(amount / currentRate);
+    foreignInput.value = twdInput.value === "" || !Number.isFinite(amount) || currentRate <= 0 ? "" : Math.round(amount / currentRate * 100) / 100;
+    if (currentRate <= 0) $("rate-caption").textContent = "請先設定大於 0 的有效匯率。";
   }
   foreignInput.addEventListener("input", foreignToTwd);
   twdInput.addEventListener("input", twdToForeign);
   $("custom-rate").addEventListener("input", () => {
     const nextRate = Number($("custom-rate").value);
-    if (Number.isFinite(nextRate) && nextRate > 0) {
+    if ($("custom-rate").value !== "" && Number.isFinite(nextRate) && nextRate > 0) {
       currentRate = nextRate;
       localStorage.setItem(rateKey, String(currentRate));
-      $("rate-caption").textContent = "本團參考匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）";
+      $("rate-caption").textContent = "目前設定匯率：1 " + trip.currency.code + " = " + currentRate + " TWD（" + trip.currency.rateDate + "）";
       if (foreignInput.value !== "") foreignToTwd();
       else if (twdInput.value !== "") twdToForeign();
+    } else if ($("custom-rate").value === "") {
+      currentRate = 0;
+      localStorage.removeItem(rateKey);
+      $("rate-caption").textContent = "尚未設定匯率，請先輸入當日實際換匯匯率。";
+      twdInput.value = "";
+      foreignInput.value = "";
     }
   });
   trip.currency.quickAmounts.forEach(amount => {
