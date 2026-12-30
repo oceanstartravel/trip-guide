@@ -127,7 +127,7 @@
   baggageCard.appendChild(promisesGrid);
   extraRoot.appendChild(baggageCard);
 
-  // 旅遊須知集中放在獨立分頁，集合航班頁保留精簡資訊
+  // 團費、簽證與報名須知維持在集合航班頁面原本的位置
   const notesRoot = $("travel-notes");
   (trip.travelNotes || []).forEach(note => addInfoRow(notesRoot, note.label, note.value));
 
