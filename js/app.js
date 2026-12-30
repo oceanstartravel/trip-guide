@@ -76,17 +76,17 @@
     heading.textContent = label;
     const content = document.createElement("div");
     content.className = "info-val";
-    content.textContent = value;
+    content.innerHTML = value;
     row.append(heading, content);
     container.appendChild(row);
   }
-  addInfoRow($("meeting-info"), "📅 集合日期與時間", trip.meeting.dateText);
-  addInfoRow($("meeting-info"), "📍 集合地點", trip.meeting.place);
-  addInfoRow($("meeting-info"), "🧑‍✈️ 專屬帶團領隊", trip.meeting.leaderName + " 領隊｜" + trip.meeting.leaderPhone);
+  addInfoRow($("meeting-info"), "2027/01/14（四）", "上午 10:25 集合（起飛前 3 小時）");
+  addInfoRow($("meeting-info"), "集合地點", "桃園國際機場第二航站<br>星宇航空團體櫃台");
+  addInfoRow($("meeting-info"), "領隊", trip.meeting.leaderName + "｜" + trip.meeting.leaderPhone);
   $("leader-call").href = "tel:" + trip.meeting.leaderPhoneIntl;
   $("copy-leader").addEventListener("click", () => copyText(trip.meeting.leaderPhone.replaceAll("-", ""), "已複製領隊手機號碼"));
   if (trip.reviewUrl && $("review-link")) $("review-link").href = trip.reviewUrl;
-  $("meeting-map").href = trip.meeting.mapUrl;
+
   trip.flights.forEach(flight => {
     const row = document.createElement("div");
     row.className = "info-row";
